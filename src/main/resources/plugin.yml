@@ -1,0 +1,7 @@
+name: RecallPearl
+version: '1.0'
+main: com.justincoffman.recallPearl.RecallPearl
+api-version: '1.21'
+authors: [ Tzebruh ]
+description: Adds an upgraded ender pearl that can be bound to lodestones
+website: justincoffman.com
