@@ -8,14 +8,16 @@ import org.bukkit.entity.EnderPearl;
 import org.bukkit.entity.Player;
 import org.bukkit.event.EventHandler;
 import org.bukkit.event.Listener;
-import org.bukkit.event.block.Action;
 import org.bukkit.event.entity.ProjectileLaunchEvent;
 import org.bukkit.event.player.PlayerInteractEvent;
+import org.bukkit.event.player.PlayerJoinEvent;
 import org.bukkit.inventory.*;
 import org.bukkit.inventory.meta.ItemMeta;
 import org.bukkit.persistence.PersistentDataContainer;
 import org.bukkit.persistence.PersistentDataType;
 import org.bukkit.plugin.java.JavaPlugin;
+import org.bukkit.util.Vector;
+
 import java.util.ArrayList;
 import java.util.List;
 
@@ -49,6 +51,15 @@ public final class RecallPearl extends JavaPlugin implements Listener {
         recipe.addIngredient(1, Material.AMETHYST_SHARD);
 
         Bukkit.addRecipe(recipe);
+    }
+
+    @EventHandler
+    public void onPlayerJoin(PlayerJoinEvent event) {
+        Player player = event.getPlayer();
+        NamespacedKey key = new NamespacedKey(this, "unbound_recall_pearl");
+        if (!player.hasDiscoveredRecipe(key)) {
+            player.discoverRecipe(key);
+        }
     }
 
     @EventHandler
@@ -116,6 +127,8 @@ public final class RecallPearl extends JavaPlugin implements Listener {
 
                 if (targetBlock.getType() == Material.LODESTONE) {
                     player.teleport(targetLoc.clone().add(0.5, 1.0, 0.5));
+                    player.setVelocity(new Vector(0, 0, 0));
+                    player.setFallDistance(0);
 
                     targetBlock.setType(Material.AIR);
                     world.playEffect(targetLoc, Effect.STEP_SOUND, Material.LODESTONE);

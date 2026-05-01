@@ -1,5 +1,5 @@
 name: RecallPearl
-version: '1.0'
+version: '1.1'
 main: com.justincoffman.recallPearl.RecallPearl
 api-version: '1.21'
 authors: [ Tzebruh ]
